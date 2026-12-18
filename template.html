@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>MUDLOCK 63 — Открытый мир</title>
+<link rel="icon" href="data:image/svg+xml;base64,{{assets/icon.svg}}">
+<style>{{src/game.css}}{{src/dispatch.css}}{{src/recovery.css}}</style></head>
+<body>
+<canvas id="world"></canvas><div class="full" id="vignette"></div>
+<div class="full" id="chrome">
+ <div id="brand"><svg viewBox="0 0 60 36"><path d="M0 32 21 3l7 10-4 6-3-5L8 32zm14 0L36 0l24 32H37l-6-8 5-6 5 7h5L36 11 22 32Z"/></svg>NORTHLINE</div>
+ <div class="tools"><div id="progress" title="Выполнено заданий"><svg viewBox="0 0 24 24"><path d="M4 22V3c6-4 10 4 16 0v11c-6 4-10-4-16 0"/></svg><span id="completed"></span></div>
+  <button class="tool" id="replayBtn" title="Последние 12 секунд (V)" aria-label="Повтор" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 2.2 8M4 4v6h6"/><path d="M11 9v7l5-3.5Z"/></svg><span>Повтор</span><kbd>V</kbd></button>
+  <button class="tool" id="info" title="Управление и пауза (H)" aria-label="Управление" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+  <button class="tool" id="sound" title="Звук (M)" aria-label="Звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15.5 9q3 3 0 6m3-9q5.5 6 0 12"/><path class="cross" d="m16 10 5 5m0-5-5 5"/></svg></button>
+  <button class="tool" id="fs" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+ </div>
+</div>
+<div id="menu" class="full">
+ <div id="main">
+  <div id="edition" class="kicker">Внедорожная экспедиция</div>
+  <h1>MUDLOCK<span>63</span></h1>
+  <div id="picks">
+   <button id="maps" class="pick"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg><span><small>Карта</small><b id="mapName"></b></span><i id="grade"></i></button>
+   <button id="garage" class="pick"><svg viewBox="0 0 24 24"><path d="M3 17V10l2-1 1.2-5h11.6L19 9l2 1v7zM3 13H1m22 0h-2M5 9h14M4 18v2h3v-2m10 0v2h3v-2M11 12v2m2-2v2"/><circle cx="6.5" cy="13" r="1"/><circle cx="17.5" cy="13" r="1"/></svg><span><small>Гараж</small><b id="carName"></b></span><em>4×4</em></button>
+   <button id="jobs" class="pick"><svg viewBox="0 0 24 24"><path d="M4 22V3c6-4 10 4 16 0v11c-6 4-10-4-16 0"/></svg><span><small>Режим</small><b id="jobName"></b></span><em id="bestTime"></em></button>
+  </div>
+  <button id="start" class="start"><svg viewBox="0 0 24 24"><path d="m4 4 7 8-7 8m9-16 7 8-7 8" stroke-width="3"/></svg>Выехать<kbd>ENTER ↵</kbd></button>
+ </div>
+ <div class="foot"><button id="helpBtn"><svg viewBox="0 0 26 20"><rect x="1" y="2" width="24" height="16" rx="2"/><path d="M5 6h1m4 0h1m4 0h1m4 0h1M5 10h1m4 0h1m4 0h1m4 0h1M8 14h10"/></svg>Управление <kbd>H</kbd></button>
+ <button id="perf"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span id="quality"></span></button></div>
+</div>
+<div id="picker" class="full" hidden>
+ <section><header><div><div class="kicker" id="pickLabel"></div><h2 id="pickTitle"></h2></div><button id="cancel">Назад <kbd>ESC</kbd></button></header>
+ <div id="cards"></div>
+ <div id="details"></div></section>
+</div>
+<div id="hud" class="full" hidden>
+ <canvas id="routeMap" width="228" height="352"></canvas>
+ <div id="touch"><button data-k="KeyA">◀</button><button data-k="KeyD">▶</button><button data-k="KeyC">↻</button><button data-k="KeyS">▼</button><button data-k="KeyW">▲</button></div>
+ <div id="route"><b id="num">01</b><div><div class="micro" id="difficulty">ЛЁГКИЙ</div><div id="name">Грязевая колея</div><div id="task"></div></div></div>
+ <div id="targetTime" hidden></div>
+ <div class="chrono"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 4v4l3 2"/></svg><span id="time">00:00.0</span></div>
+ <div id="point"><b><svg viewBox="0 0 20 20"><path d="M4 17V3h12l-3 4 3 4H4"/></svg></b><span id="meters"></span></div>
+ <div id="drive"><div class="toggle" id="awd"><kbd>Q</kbd>AWD</div><div class="toggle" id="diff"><kbd>E</kbd>БЛОК.</div><div class="toggle" id="low"><kbd>SHIFT</kbd>LOW</div><div class="toggle" id="winch"><kbd>F</kbd>ЛЕБЁДКА</div></div>
+ <div id="tele" class="panel"><div class="flex"><span id="speed">00</span><span class="micro">км/ч</span><b id="gear">N</b></div><div class="track" id="rpm"><div class="bar" id="rev"></div></div><div class="flex micro">Глубина грязи<b id="deep">0 см</b></div><div class="track"><div class="bar" id="depth"></div></div></div>
+ <div id="msg" class="message" hidden></div>
+</div>
+{{src/dispatch.html}}
+<div id="review" class="full" hidden>
+ <div id="reviewTitle"><div class="kicker">Киноповтор</div><div id="lensName"></div></div>
+ <div id="dock">
+  <div id="seekBox"><input id="seek" type="range" min="0" max="12" value="0" step=".001" aria-label="Время повтора"><div id="beats"></div></div>
+  <div id="deck">
+   <button id="runFilm" title="Пуск / пауза (пробел)" aria-label="Пуск или пауза"></button>
+   <div id="clipTime"><b id="clipNow"></b><span> / <span id="clipLength"></span></span></div>
+   <div class="spacer"></div>
+   <div id="rates"><button data-rate=".25">¼×</button><button data-rate=".5">½×</button><button data-rate="1">1×</button></div>
+   <div class="spacer"></div>
+   <button id="changeLens" title="Сменить ракурс (C)" aria-label="Сменить ракурс"><svg viewBox="0 0 24 24"><path d="M3 6h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3Z M17 10l5-3v10l-5-3"/></svg><span>Камера</span><kbd>C</kbd></button>
+   <button id="cleanFrame" title="Скрыть интерфейс. Вернуть клавишей U" aria-label="Скрыть интерфейс"><svg viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M7 12h10"/></svg><span>Чистый кадр</span><kbd>U</kbd></button>
+   <button id="leave" title="Закрыть повтор (V)"><span>Выйти</span><kbd>V</kbd><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+ </div>
+</div>
+<div id="modal" class="full" hidden><div class="sheet">
+ <div class="kicker" id="caption">Северный хребет</div>
+ <div id="controls">
+ <h2>Управление</h2>
+ <div class="line">Газ / тормоз и задний ход<span>W S &nbsp; / &nbsp; ↑ ↓</span></div>
+ <div class="line">Поворот<span>A D &nbsp; / &nbsp; ← →</span></div>
+ <div class="line">Полный привод / блокировка<span>Q &nbsp; / &nbsp; E</span></div>
+ <div class="line">Пониженная передача<span>Зажать Shift</span></div>
+ <div class="line">Зацепить дерево / отцепить трос<span>F</span></div>
+ <div class="line">Смена камеры / фары<span>C &nbsp; / &nbsp; L</span></div>
+ <div class="line">Обзор / зум<span>Мышь / колесо</span></div>
+ <div class="line">К последним воротам<span>Backspace</span></div>
+ <div class="line">Начать заново<span>R</span></div>
+ <div class="line">Призрак соперника<span>G</span></div>
+ <div class="line">Киноповтор / скрыть интерфейс<span>V &nbsp; / &nbsp; U</span></div>
+ <div class="line">Пауза / звук<span>H &nbsp; / &nbsp; M</span></div>
+ </div>
+ <div id="finish" hidden><h2 id="finishTitle">Маршрут пройден</h2><div id="finishTime"></div><div id="splits"></div><div id="verdict" hidden></div>
+  <div id="finishActions"><button id="reviewFinish">Повтор <kbd>V</kbd></button>
+   <button id="shareRun" title="Скачать HTML с игрой и этим заездом"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Сохранить вызов</button></div>
+  <small id="shareNote">Скачайте игру с призраком этого заезда и предложите друзьям побить ваше время.</small></div>
+ <button class="start" id="back">Продолжить</button><button id="home" hidden>В главное меню</button>
+</div></div>
+<div id="loading" class="full" hidden>MUDLOCK 63 &nbsp; / &nbsp; ЗАГРУЗКА ТРАССЫ</div>
+<script id="challengeData" type="application/json"></script>
+<script type="module">{{src/init.js}}{{src/region.js}}{{src/menu.js}}{{src/setup.js}}{{src/biomes.js}}{{src/materials.js}}{{src/trail-rock-model.js}}{{src/trail-rocks.js}}
+if(openWorld){
+{{src/outdoor.js}}
+{{src/foliage.js}}
+{{src/landscape.js}}
+{{src/vehicles.js}}
+const route=[];
+{{src/effects.js}}
+{{src/physics.js}}
+{{src/sound.js}}
+{{src/trailer-dynamics.js}}
+{{src/tow.js}}
+{{src/hubs.js}}
+{{src/dispatch.js}}
+{{src/recovery-blender.js}}
+{{src/recovery-model.js}}
+{{src/sling-dynamics.js}}
+{{src/recovery.js}}
+{{src/explore.js}}
+}else{
+{{src/terrain.js}}
+{{src/vehicles.js}}
+{{src/effects.js}}
+{{src/physics.js}}
+{{src/sound.js}}
+{{src/replay.js}}
+{{src/game.js}}
+}
+</script>
+<!-- Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+<!-- Three.js r180, https://cdn.jsdelivr.net/npm/three@0.180.0/build/
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
+<script type="application/octet-stream" id="r180-core">
+{{vendor/three-core.js.gz}}
+</script>
+<script type="application/octet-stream" id="r180-webgl">
+{{vendor/three-webgl.js.gz}}
+</script>
+</body>
+</html>

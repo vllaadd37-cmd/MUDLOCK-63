@@ -1,0 +1,19 @@
+<div class="full" id="dispatch" hidden>
+ <div id="desk">
+  <header><div><div class="kicker" id="regionName"></div><h2>Карта и заказы</h2></div>
+   <div class="earn"><span id="payout"></span><button id="closeMap">К машине <kbd>Tab</kbd></button></div>
+  </header>
+  <div class="deskBody">
+   <div id="chartBox"><canvas id="chart" width="1152" height="1152" aria-label="Карта региона. Нажмите, чтобы поставить метку"></canvas>
+   <div id="chartFoot"><span>▲ Вы</span><span>◆ Цель</span><span>■ Прицеп</span><button id="clearPin">Снять метку</button></div></div>
+   <div class="orders">
+    <div class="orderHead"><b id="boardHeading">Контракты</b><span id="orderCount"></span></div>
+    <div id="orderList"></div>
+    <div id="brief"></div>
+    <button id="accept" class="start"></button>
+    <div id="depotTools"><button id="replaceTrailer">Выбрать прицеп</button><button id="evacuate">В гараж</button></div>
+    <div id="trailerChoice" hidden></div>
+   </div>
+  </div>
+ </div>
+</div>

@@ -1,0 +1,15 @@
+#rescuePanel{position:fixed;z-index:6;right:16px;bottom:108px;width:min(320px,calc(100vw - 32px));box-sizing:border-box;padding:14px 16px;border:1px solid #b9a15b70;border-radius:9px;background:#101917ef;color:#f5ecdb;box-shadow:0 8px 32px #0007;font:13px/1.4 system-ui,sans-serif}
+#rescuePanel[hidden]{display:none!important}#rescuePanel small{font-size:10px;letter-spacing:.21em;color:#eab859}#rescuePanel h2{margin:5px 0 8px;font-size:20px}#rescuePanel p{margin:0 0 10px;color:#bfcfca}#rescuePanel label{display:block;margin:.65em 0;color:#e6e0cb}#rescuePanel select{width:100%;background:#23302c;color:#fff;border:1px solid #647970;padding:7px;margin:.25em 0 0}#rescuePanel button,#sos{font:600 12px system-ui,sans-serif;border:1px solid #5c6c60;border-radius:5px;padding:7px 9px;background:#26352f;color:#f5ecdb;touch-action:none;cursor:pointer}#rescuePanel button:active{background:#997233}#rescuePanel button:hover,#sos:hover{border-color:#dfaf52}#startSOS{margin-left:7px;background:#715424!important}#sos{position:fixed;right:19px;bottom:73px;z-index:3}.rescueKeys{display:flex;gap:5px;flex-wrap:wrap}.clean #sos{display:none}@media(max-width:620px){#sos{bottom:38%;right:8px}#rescuePanel{right:8px;bottom:45%;width:min(275px,calc(100vw - 16px));padding:8px}#rescuePanel h2{font-size:15px}#rescuePanel button{padding:5px 7px}}
+/* A narrow crane instrument strip, not a blocking panel. */
+#rescuePanel.inField{top:63px;bottom:auto;right:13px;width:min(254px,calc(100vw - 24px));padding:8px 9px;border-radius:6px;box-shadow:none;background:#101917e5;z-index:4}
+#rescuePanel.inField small{display:none}
+#rescuePanel.inField h2{font-size:13px;letter-spacing:.04em;margin:0 0 3px}
+#rescuePanel.inField p{font-size:10px;margin:0 0 6px;line-height:1.26}
+#rescuePanel.inField .rescueKeys{gap:3px}
+#rescuePanel.inField button{font-size:10px;padding:4px 5px}
+#rescuePanel:not([data-mode="crane"]).inField .rescueKeys button:nth-child(n+3){display:none}
+#rescuePanel:not([data-mode="crane"]).inField .rescueKeys button:nth-child(8),
+#rescuePanel:not([data-mode="crane"]).inField .rescueKeys button:nth-child(9){display:block}
+@media(max-width:620px){#rescuePanel.inField{right:7px;top:56px;width:210px}}
+
+#rescuePanel.inField{top:82px}.crane-active #fieldButtons,.crane-active #sos,.crane-active #haul{display:none!important}
