@@ -1,0 +1,55 @@
+{
+  "gzipBytes": 8446209,
+  "gzipSHA256": "b1a52a1fd6181783ef969b9cfcb65a18487b06078b0c2123fc4fdf0e884d7c4f",
+  "htmlBytes": 12948029,
+  "htmlSHA256": "cde5f54ca739e4fba43f478263ca9fc87662a1a803c46ec1e7e759a2cc61a877",
+  "prefix": "window.mud63.push(\"",
+  "suffix": "\");\n",
+  "parts": [
+    {
+      "name": "parts/game.001.js",
+      "bytes": 1333355,
+      "sha256": "825fb28adc9051bb735191bd5ce7afe5aa2189a428895712b75a63ab9cab32c9"
+    },
+    {
+      "name": "parts/game.002.js",
+      "bytes": 1333355,
+      "sha256": "731c3e21ce378cd222b9fb15b56185592afcfe948c36bcafa9967d6ec105545e"
+    },
+    {
+      "name": "parts/game.003.js",
+      "bytes": 1333355,
+      "sha256": "ae529c47c925190ed56a4bd1c358435bc70db984057cdc236eaa56d0ef3dd52d"
+    },
+    {
+      "name": "parts/game.004.js",
+      "bytes": 1333355,
+      "sha256": "0b55c64d3cc754ddce28ba6375f9f7cdab64a7962d556d31d4d1e62af11c6690"
+    },
+    {
+      "name": "parts/game.005.js",
+      "bytes": 1333355,
+      "sha256": "95888a6d9b735d7b9fcd9f69233eea12b1e6001aea9cc36d51b7a7b83cb9ba65"
+    },
+    {
+      "name": "parts/game.006.js",
+      "bytes": 1333355,
+      "sha256": "347c9b531ce82ca005be6f61012297c7eed8cc885a3b6d4742259c11c3dba477"
+    },
+    {
+      "name": "parts/game.007.js",
+      "bytes": 1333355,
+      "sha256": "5f7d440dbf9759c12a627847802924889b19f4eb345a5f9aa6f9b5c492e6027d"
+    },
+    {
+      "name": "parts/game.008.js",
+      "bytes": 1333355,
+      "sha256": "398902504632903fb797f6509849f5dc4c92a029923d44c1a0a47c1ff0d1daa4"
+    },
+    {
+      "name": "parts/game.009.js",
+      "bytes": 594979,
+      "sha256": "3728f012ecb17a3ed34c912e2b474dddebd6a479496145ffc76d118f23f735b9"
+    }
+  ]
+}

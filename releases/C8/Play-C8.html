@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MUDLOCK 63 · Запуск</title><style>html{background:#151b20;color:#fff4d7;font:17px system-ui}main{margin:18vh auto;padding:24px;max-width:560px}a{color:#ffd065}</style><main><h1>MUDLOCK 63</h1><p id="status">Собираю игру из файлов проекта…</p><p><a id="download" hidden download="MUDLOCK-63.html">Скачать автономную игру</a></p><noscript>Для запуска игры включите JavaScript или выполните команду из README.</noscript></main><script>window.mud63=[];</script>
+<script src="parts/game.001.js"></script>
+<script src="parts/game.002.js"></script>
+<script src="parts/game.003.js"></script>
+<script src="parts/game.004.js"></script>
+<script src="parts/game.005.js"></script>
+<script src="parts/game.006.js"></script>
+<script src="parts/game.007.js"></script>
+<script src="parts/game.008.js"></script>
+<script src="parts/game.009.js"></script>
+<script>(async()=>{const el=document.querySelector('#status');try{if(window.mud63.length!==9)throw Error('не хватает части проекта');let arrays=window.mud63.map(s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)));window.mud63.length=0;const archive=new Blob(arrays), bytes=await new Response(archive.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();if(bytes.byteLength!==12948029)throw Error('неверный размер');if(!window.crypto?.subtle)throw Error('откройте файл с диска в современном браузере или по HTTPS');{const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');if(h!=='cde5f54ca739e4fba43f478263ca9fc87662a1a803c46ec1e7e759a2cc61a877')throw Error('не совпала контрольная сумма');}if(location.hash==='#download'){const a=document.querySelector('#download');a.href=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}));a.hidden=false;el.textContent='Готово. Этот HTML работает отдельно от папки проекта.';return;}const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);document.open();document.write(text);document.close();}catch(e){el.textContent='Не удалось запустить: '+e.message+'. Распакуйте весь ZIP в одну папку или воспользуйтесь restore.py по инструкции в README.';}})();</script></html>
