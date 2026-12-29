@@ -1,0 +1,65 @@
+{
+  "prefix": "window.mud63.push(\"",
+  "suffix": "\");\n",
+  "parts": [
+    {
+      "name": "parts/game.001.js",
+      "bytes": 1333359,
+      "sha256": "d49b614f0ae88f11d699050c543131417d696e52bcbefd181570f9dfc279e26d"
+    },
+    {
+      "name": "parts/game.002.js",
+      "bytes": 1333359,
+      "sha256": "b68d51b33a00f899a7c9e49f2b20c4ae766d9048166c4102e178cde3ec0a3296"
+    },
+    {
+      "name": "parts/game.003.js",
+      "bytes": 1333359,
+      "sha256": "3509633f546aa05e0314ab161040419779772849c7f4efdb767eaa209ff3b63a"
+    },
+    {
+      "name": "parts/game.004.js",
+      "bytes": 1333359,
+      "sha256": "5afcf305c022afa1356226af8783ed52876e86e1929c3d4a937ba0a5dcd3f79f"
+    },
+    {
+      "name": "parts/game.005.js",
+      "bytes": 1333359,
+      "sha256": "ed1a752509929ccd798ee56f5c19ba8dfaa44bcfff4f2a5d5e69c84d4d3c9e73"
+    },
+    {
+      "name": "parts/game.006.js",
+      "bytes": 1333359,
+      "sha256": "2f8598fddf031dc4a81681672decdfb5b0a577e69abab7e9f94fca2cb0cc5cf7"
+    },
+    {
+      "name": "parts/game.007.js",
+      "bytes": 1333359,
+      "sha256": "c94af39e4b85d9528bba78f7ebd9d1d5143d115689a4d7f272c95e1be8a89da0"
+    },
+    {
+      "name": "parts/game.008.js",
+      "bytes": 1333359,
+      "sha256": "b833e6e9a9b53e9316f7987846d5c33194a76bbe408230e50f361602881ce688"
+    },
+    {
+      "name": "parts/game.009.js",
+      "bytes": 1333359,
+      "sha256": "ce0464959eed393449ad2bef1b6a4275c95ecd38d1e795182b3abc55032a79a7"
+    },
+    {
+      "name": "parts/game.010.js",
+      "bytes": 1333359,
+      "sha256": "884a65f57b8e93b8bbd301b95330ea341ad83d6eae69c442e696f2daf2ef07a9"
+    },
+    {
+      "name": "parts/game.011.js",
+      "bytes": 461303,
+      "sha256": "c7b96494f39c022a9c9f6a84bd441bb370099083198620d273bdc923e8ad3d59"
+    }
+  ],
+  "bytes": 20318867,
+  "sha256": "0a922509ec7cff96c7fb931c8821ffe16ed63a5fca97ea2f1261fb8631809b04",
+  "gzip_bytes": 10345959,
+  "gzip_sha256": "c85354b85538ca49175090da8af62cedb8b30d0194590b183a585274570c6f1a"
+}

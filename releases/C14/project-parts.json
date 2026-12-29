@@ -1,0 +1,196 @@
+{
+  "bytes": 51772410,
+  "sha256": "32aa7feb466787b87b7c0908fb01741d3b37af0f47579b3a3ebe620cdc6dfa80",
+  "parts": [
+    {
+      "path": "parts/project.001.bin",
+      "bytes": 1500000,
+      "sha256": "a34b3929b731fc3e57fc15cafe44990615692c3305700fab2c4b642b38cff2ea"
+    },
+    {
+      "path": "parts/project.002.bin",
+      "bytes": 1500000,
+      "sha256": "1b045bbe6c36208e4602430716859269cde6e6d74d729f17457df5b007a6fbfc"
+    },
+    {
+      "path": "parts/project.003.bin",
+      "bytes": 1500000,
+      "sha256": "440d95516ecf86ce04b65320f99fb44781b022b353e13ba54724835f02a9eb68"
+    },
+    {
+      "path": "parts/project.004.bin",
+      "bytes": 1500000,
+      "sha256": "4baeb8a9c94a5e4327f360c210adc3d3909cf7aaec5e660b62339edbeb254303"
+    },
+    {
+      "path": "parts/project.005.bin",
+      "bytes": 1500000,
+      "sha256": "81981f764b028a042374a8df164df8638713ee8b02ae0f042bf516355a816c01"
+    },
+    {
+      "path": "parts/project.006.bin",
+      "bytes": 1500000,
+      "sha256": "104a0c09094209784ad675de735528586a3ac4f7ea4df8652021bae47a74c6f9"
+    },
+    {
+      "path": "parts/project.007.bin",
+      "bytes": 1500000,
+      "sha256": "a049ee5ab4d720acda5a4161323f1a4cdb5449eba4ef142a440edd2eedd6accb"
+    },
+    {
+      "path": "parts/project.008.bin",
+      "bytes": 13717,
+      "sha256": "ba1676f9ef382960c023bc523186dc78798b6681d373157c80280c3daed7ff28"
+    },
+    {
+      "path": "parts/project.009.bin",
+      "bytes": 1500000,
+      "sha256": "d3c01af78aae9b189dae38fab175c7273654570bf68aabf3a3d129876d76fb9a"
+    },
+    {
+      "path": "parts/project.010.bin",
+      "bytes": 1500000,
+      "sha256": "3723e9832a9c3370764df496421c3652efa1833be2ca183633d2083bb967aae4"
+    },
+    {
+      "path": "parts/project.011.bin",
+      "bytes": 1500000,
+      "sha256": "0fe126862b3e7814e34c33023a4e56f9255f31a32bccbc1a9ac8d6122c51c425"
+    },
+    {
+      "path": "parts/project.012.bin",
+      "bytes": 1500000,
+      "sha256": "1df85bbd4122bbb147c83aa2b3e3e1560c5975e34801da96f2f2e18438ffd015"
+    },
+    {
+      "path": "parts/project.013.bin",
+      "bytes": 1500000,
+      "sha256": "e9a4c7e0c488b2e3efb12d70286c99752243a5b0ed100478d9cb6aa7c6ba49a2"
+    },
+    {
+      "path": "parts/project.014.bin",
+      "bytes": 1500000,
+      "sha256": "4247faf9965ebc94a520c510eede6cb120df03fb562855b3c3ae06564233c366"
+    },
+    {
+      "path": "parts/project.015.bin",
+      "bytes": 1468971,
+      "sha256": "29a16f15a6e2e8b3999064d36d4c9bf4e58bb2dcba13cc6574ce4f307aa23298"
+    },
+    {
+      "path": "parts/project.016.bin",
+      "bytes": 1500000,
+      "sha256": "beb3e1ed7db09e93e76c77c8156a25d79ab9b63567e5c0af1c5529b5ebc9a202"
+    },
+    {
+      "path": "parts/project.017.bin",
+      "bytes": 1500000,
+      "sha256": "99f81f30f78de25f74d4d8ecf3e0987263be22214bd44e3a5f7d883bbb49c264"
+    },
+    {
+      "path": "parts/project.018.bin",
+      "bytes": 1500000,
+      "sha256": "86ced7e906fb52fba38e112aa1623fe335bf0f2694bffc175080face1e25d3e6"
+    },
+    {
+      "path": "parts/project.019.bin",
+      "bytes": 1500000,
+      "sha256": "2d9429b54a376d280d5023e3a7d1dfbc083eff550f4acb1ea83bc391526a30ee"
+    },
+    {
+      "path": "parts/project.020.bin",
+      "bytes": 1500000,
+      "sha256": "cd66c2d83b150cce3a92f98d1662936ce15945e21c922db405f7f6d72cc26e54"
+    },
+    {
+      "path": "parts/project.021.bin",
+      "bytes": 1500000,
+      "sha256": "af9d5922845a717b8a796da227de152d5ac469c310db4a7e263935f460a4aacf"
+    },
+    {
+      "path": "parts/project.022.bin",
+      "bytes": 1500000,
+      "sha256": "4222dc48e5f3357737ef91ff4f000942cd14f4f48e2e610d26ea6747a52cd5d7"
+    },
+    {
+      "path": "parts/project.023.bin",
+      "bytes": 1500000,
+      "sha256": "666385d1c3a75344d09d0c3581a42876ad226f22a298634d7974f208e06c2992"
+    },
+    {
+      "path": "parts/project.024.bin",
+      "bytes": 1500000,
+      "sha256": "1ee8b7816c9a49a12ebb56ebebabae474afaea39ee548ba2e44daeb6bb27b396"
+    },
+    {
+      "path": "parts/project.025.bin",
+      "bytes": 1500000,
+      "sha256": "64fb31bcbfe88e3dbd58e6d94348ca2c7a62adea67581aade2e6a472e1520613"
+    },
+    {
+      "path": "parts/project.026.bin",
+      "bytes": 1500000,
+      "sha256": "40476aff0aa0ccf768ca408e6052f282edba5ec21e5270a3af3074b3e69140b3"
+    },
+    {
+      "path": "parts/project.027.bin",
+      "bytes": 1500000,
+      "sha256": "ee2bd0777a3e0825860298064480ef61634786f5197da43e00ef35b17f448670"
+    },
+    {
+      "path": "parts/project.028.bin",
+      "bytes": 6685,
+      "sha256": "f6a894664b8ac64290f1c1969216ceac735fa94c59fe07e1d3aec33f482d62da"
+    },
+    {
+      "path": "parts/project.029.bin",
+      "bytes": 1500000,
+      "sha256": "2c5ce02d7678247196257149b8b47b8f6c5e7cda73acbcb766d724a91a37a66d"
+    },
+    {
+      "path": "parts/project.030.bin",
+      "bytes": 1500000,
+      "sha256": "4b698f98d3b27eea9949028b32e24aac4124beca5b8237bd03f54e09bca31488"
+    },
+    {
+      "path": "parts/project.031.bin",
+      "bytes": 1500000,
+      "sha256": "b926f7c0a3ca9cb24b1739e81f2ec2c5cfdaa38f715027e0df315e10c90c4b04"
+    },
+    {
+      "path": "parts/project.032.bin",
+      "bytes": 1500000,
+      "sha256": "6c5c4d4f814a4fe27e941415e25e0334cdfa10b88fa2ef147ba87fb8ccd1d653"
+    },
+    {
+      "path": "parts/project.033.bin",
+      "bytes": 1500000,
+      "sha256": "ad24d2a3973b506f8076136165f70ee6195302a57868e0ca53858b42d6826fcb"
+    },
+    {
+      "path": "parts/project.034.bin",
+      "bytes": 5876,
+      "sha256": "94951d7bec5c411acbfe1a577e4f32800f24c4a59b4309a601a37a090121083c"
+    },
+    {
+      "path": "parts/project.035.bin",
+      "bytes": 1500000,
+      "sha256": "23ac8c09b96037441ae50b5b45e7298197548a563cb1888e739b088ce616ce76"
+    },
+    {
+      "path": "parts/project.036.bin",
+      "bytes": 1500000,
+      "sha256": "2fc308210bd15b27edf142e393c940e30fd23044764fc0cfaae47600f504934e"
+    },
+    {
+      "path": "parts/project.037.bin",
+      "bytes": 1500000,
+      "sha256": "96606a685f377b33ded644a2582e9f955fe9fc79ed3cdb26e7413faff34a0644"
+    },
+    {
+      "path": "parts/project.038.bin",
+      "bytes": 777161,
+      "sha256": "51cb5b6e2f1fa281506d2542fc0ec3a5a39bf23924eb41663b408401fc1ca850"
+    }
+  ]
+}
